@@ -31,7 +31,7 @@ dbt organizza il progetto in cartelle che rappresentano livelli successivi: stag
 
 ### Importazione
 
-Sono state importate in Power Query 9 tabelle in formato CSV del dataset Chinook, direttamente dal sito del dataset ([pagina di download](https://chinook.demodb.dev/downloads/)) tramite il connettore Web (`Csv.Document` + `Web.Contents`). Ogni query legge un file con indirizzo del tipo `https://chinook.demodb.dev/data/csv/chinook.NomeTabella.csv`:
+Sono state importate in Power Query 9 tabelle in formato CSV del dataset [Chinook](https://chinook.demodb.dev/downloads/), lette direttamente dal web tramite il connettore Web (`Csv.Document` + `Web.Contents`). Ogni query punta a un file del tipo `https://chinook.demodb.dev/data/csv/chinook.<NomeTabella>.csv`:
 
 - InvoiceLine;
 - Invoice;
@@ -64,10 +64,7 @@ Su ogni chiave primaria sono stati rimossi gli eventuali duplicati (`Table.Disti
 
 ### Colonne rimosse
 
-- Invoice: BillingAddress, BillingCity, BillingState, BillingPostalCode, BillingCountry (il paese del cliente è già in Customer) e Total (ricalcolabile dalle righe di fattura);
-- Customer: Address, State, PostalCode, Phone, Fax, Email;
-- Employee: tutte le colonne tranne EmployeeId, FirstName, LastName e Title;
-- Track: Composer (978 valori mancanti su 3503) e Bytes.
+Sono state rimosse tutte le colonne non considerate utili all'analisi.
 
 ### Principali trasformazioni
 
@@ -158,8 +155,6 @@ Tutte e tre le relazioni hanno:
 - cardinalità molti-a-uno (*:1): molte righe di vendita per uno stesso brano, cliente o giorno, mentre nella dimensione ogni chiave compare una sola volta;
 - direzione del filtro incrociato singola: il filtro va dalla dimensione ai fatti (scegliendo un genere si filtrano le vendite di quel genere), non al contrario;
 - relazione attiva.
-
-La direzione singola è la scelta consigliata per uno star schema, perché evita ambiguità tra percorsi di filtro e risultati inattesi nelle misure. La verifica si fa nella vista Modello: la linea di relazione mostra 1 sul lato della dimensione, * sul lato dei fatti e una sola freccia rivolta verso fct_Vendite.
 
 ## Fase 4: Creazione delle misure DAX
 
