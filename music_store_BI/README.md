@@ -31,7 +31,7 @@ dbt organizza il progetto in cartelle che rappresentano livelli successivi: stag
 
 ### Importazione
 
-Sono state importate in Power Query 9 tabelle in formato CSV del dataset Chinook, direttamente dal sito https://chinook.demodb.dev/data/csv/ tramite il connettore Web (`Csv.Document` + `Web.Contents`):
+Sono state importate in Power Query 9 tabelle in formato CSV del dataset Chinook, direttamente dal sito del dataset ([pagina di download](https://chinook.demodb.dev/downloads/)) tramite il connettore Web (`Csv.Document` + `Web.Contents`). Ogni query legge un file con indirizzo del tipo `https://chinook.demodb.dev/data/csv/chinook.NomeTabella.csv`:
 
 - InvoiceLine;
 - Invoice;
